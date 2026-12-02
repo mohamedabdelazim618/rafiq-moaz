@@ -6,10 +6,12 @@
 <title>رفيق معاذ الدراسي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/themes.css">
 </head>
 <body>
-<div id="bg3d" aria-hidden="true"></div><div class="wrap">
+<div class="wrap">
 <p class="credit">من صنع <b>معاذ السيد محمد ثابت</b> و<b>محمد عبدالعظيم</b> — فريق التمكين الرقمي</p>
 <div id="v-home" class="view">
  <div class="hero"><span class="pearl"></span><h1>رفيق معاذ الدراسي</h1><p>شرح ومصطلحات وفيديوهات وأسئلة ومساعد ذكي لمنهج أولى ثانوي.</p></div>
@@ -23,8 +25,8 @@
  <div class="in"><input id="qi" placeholder="اكتب سؤالك هنا" aria-label="سؤالك"><button class="btn" id="send">إرسال</button></div>
 </div>
 <div id="v-game" class="view" hidden>
-<button class="a" id="gback" hidden>‹ الألعاب</button>
-<section id="gHub"><h2>🎮 الألعاب</h2><div class="grid"><button class="sc" data-game-action="show-start"><span>🦪</span>رحلة اللؤلؤ</button><button class="sc" data-game-action="match"><span>🧩</span>لعبة المطابقة</button><button class="sc" data-game-action="tf"><span>⚡</span>صح أم خطأ</button><button class="sc" data-game-action="math"><span>🔢</span>الرياضيات السريعة</button><button class="sc" data-game-action="who"><span>🎯</span>من أي مادة؟</button><button class="sc" data-game-action="scr"><span>🔤</span>رتّب الحروف</button><button class="sc" data-game-action="dive"><span>🤿</span>غوّاص الإجابات</button><button class="sc" data-game-action="snake"><span>🐍</span>ثعبان المصطلحات</button><button class="sc" data-game-action="atom"><span>⚛️</span>مختبر الذرات</button><button class="sc" data-game-action="escape"><span>🕵️</span>المحقق العلمي</button><button class="sc" data-game-action="mil"><span>💎</span>من سيربح اللآلئ؟</button><button class="sc" data-game-action="treasure"><span>🗺️</span>خريطة الكنز</button><button class="sc" data-game-action="planets"><span>🪐</span>سباق الكواكب</button></div></section>
+<button class="a" id="gback" hidden data-action="game-back">‹ الألعاب</button>
+<section id="gHub"><h2>🎮 الألعاب</h2><div class="grid"><button class="sc" data-game-action="show-start"><span>🦪</span>رحلة اللؤلؤ</button><button class="sc" data-game-action="match"><span>🧩</span>لعبة المطابقة</button><button class="sc" data-game-action="true-false"><span>⚡</span>صح أم خطأ</button><button class="sc" data-game-action="math"><span>🔢</span>الرياضيات السريعة</button><button class="sc" data-game-action="subject"><span>🎯</span>من أي مادة؟</button><button class="sc" data-game-action="scramble"><span>🔤</span>رتّب الحروف</button><button class="sc" data-game-action="dive"><span>🤿</span>غوّاص الإجابات</button><button class="sc" data-game-action="snake"><span>🐍</span>ثعبان المصطلحات</button><button class="sc" data-game-action="atom"><span>⚛️</span>مختبر الذرات</button><button class="sc" data-game-action="escape"><span>🕵️</span>المحقق العلمي</button><button class="sc" data-game-action="millionaire"><span>💎</span>من سيربح اللآلئ؟</button><button class="sc" data-game-action="treasure"><span>🗺️</span>خريطة الكنز</button><button class="sc" data-game-action="planets"><span>🪐</span>سباق الكواكب</button></div></section>
 <section id="g2" hidden><div id="g2c"></div></section>
 <section id="start" hidden>
   <div class="hero">
@@ -69,8 +71,17 @@
 <div id="v-tools" class="view" hidden><div id="tbox"></div></div>
 <div id="v-set" class="view" hidden><h2>تخصيص الشكل</h2><div id="setBox"></div></div>
 </div>
+
 <nav><button data-t="home"><b>🏠</b>الرئيسية</button><button data-t="subj"><b>📚</b>المواد</button><button data-t="ai"><b>🤖</b>المساعد</button><button data-t="game"><b>🦪</b>اللعبة</button><button data-t="tools"><b>🧰</b>أدواتي</button><button data-t="set"><b>⚙️</b>الإعدادات</button></nav>
 
-<script src="js/app.js" defer></script>
+
+<script src="js/app.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/games.js"></script>
+<script src="js/curriculum.js"></script>
+<script src="js/arabic.js"></script>
+<script src="js/science.js"></script>
+<script src="js/citizenship.js"></script>
+<script src="js/tools.js"></script>
 </body>
 </html>

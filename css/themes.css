@@ -1,0 +1,8 @@
+.theme-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+.theme-preset{min-width:0;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.theme-preset.selected{border-color:var(--tide);box-shadow:0 0 0 2px color-mix(in srgb,var(--tide) 22%,transparent)}
+.theme-name{display:block;font-weight:700;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-preset small{display:block;color:var(--sub);margin-top:5px}
+.theme-colors{display:flex;height:18px;border-radius:7px;overflow:hidden;margin-top:7px;border:1px solid var(--line)}
+.theme-colors i{flex:1}
+@media (min-width:560px){.theme-presets{grid-template-columns:repeat(3,minmax(0,1fr))}}
