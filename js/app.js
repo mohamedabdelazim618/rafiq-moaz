@@ -498,42 +498,61 @@ const THEMES = [
     "text": "#2D342C"
   }
 ];
+const PAL=[["بحري","#1b7f8c",""],["مرجان","#c8404f","coral"],["غابة","#1f8a5b","forest"],["بنفسجي","#6b4fc8","violet"]];
 const savedConfig = store("rl_cfg") || {};
 const savedFontSize = Number(savedConfig.fs);
-let cfg = {
-  theme: THEMES.some(theme => theme.name === savedConfig.theme) ? savedConfig.theme : THEMES[0].name,
-  fs: Number.isFinite(savedFontSize) ? Math.min(130, Math.max(85, savedFontSize)) : 100
-};
+let cfg = Object.assign({mode:"auto",pal:"",fs:100,theme:""},savedConfig);
+if (!THEMES.some(theme => theme.name === cfg.theme)) cfg.theme = "";
+cfg.fs = Number.isFinite(savedFontSize) ? Math.min(130, Math.max(85, savedFontSize)) : 100;
+delete cfg.bg;
 function apply() {
-  const theme = THEMES.find(item => item.name === cfg.theme) || THEMES[0];
   const root = document.documentElement;
-  root.dataset.theme = theme.mode;
-  root.style.setProperty("--bg", theme.background);
-  root.style.setProperty("--card", theme.card);
-  root.style.setProperty("--ink", theme.text);
-  root.style.setProperty("--sub", theme.text);
-  root.style.setProperty("--tide", theme.accent);
-  root.style.setProperty("--gold", theme.accent);
-  root.style.setProperty("--line", theme.card);
-  root.style.setProperty("--h1", theme.background);
-  root.style.setProperty("--h2", theme.accent);
+  const preset = THEMES.find(theme => theme.name === cfg.theme);
+  if (preset) {
+    cfg.mode = preset.mode;
+    cfg.pal = "";
+    root.dataset.theme = preset.mode;
+    root.removeAttribute("data-pal");
+    root.style.setProperty("--bg", preset.background);
+    root.style.setProperty("--card", preset.card);
+    root.style.setProperty("--ink", preset.text);
+    root.style.setProperty("--sub", preset.text);
+    root.style.setProperty("--tide", preset.accent);
+    root.style.setProperty("--gold", preset.accent);
+    root.style.setProperty("--line", preset.card);
+    root.style.setProperty("--h1", preset.background);
+    root.style.setProperty("--h2", preset.accent);
+  } else {
+    cfg.mode === "auto" ? root.removeAttribute("data-theme") : root.dataset.theme = cfg.mode;
+    cfg.pal ? root.dataset.pal = cfg.pal : root.removeAttribute("data-pal");
+    ["--bg","--card","--ink","--sub","--tide","--gold","--line","--h1","--h2"].forEach(name => root.style.removeProperty(name));
+  }
   root.style.fontSize = cfg.fs + "%";
   store("rl_cfg", cfg);
   $("setBox").innerHTML = `<b>\u0627\u0644\u062b\u064a\u0645\u0627\u062a \u0627\u0644\u062c\u0627\u0647\u0632\u0629</b><div class="theme-presets">` +
     THEMES.map(item => `<button type="button" class="theme-preset${cfg.theme === item.name ? " selected" : ""}" aria-pressed="${cfg.theme === item.name}" onclick="setTheme('${item.name}')"><span class="theme-name">${item.name.replace(/&/g, "&amp;")}</span><span class="theme-colors" aria-hidden="true"><i style="background:${item.background}"></i><i style="background:${item.card}"></i><i style="background:${item.accent}"></i><i style="background:${item.text}"></i></span><small>${item.mode === "dark" ? "\u062f\u0627\u0643\u0646" : "\u0641\u0627\u062a\u062d"}</small></button>`).join("") +
+    `</div><b>\u0627\u0644\u0648\u0636\u0639</b><div class="sw">` +
+    [["auto","\u062a\u0644\u0642\u0627\u0626\u064a"],["light","\u0641\u0627\u062a\u062d"],["dark","\u062f\u0627\u0643\u0646"]].map(mode => `<button type="button" class="a${!cfg.theme && cfg.mode === mode[0] ? " p" : ""}" style="width:auto;height:auto;border-radius:12px" onclick="set('mode','${mode[0]}')">${mode[1]}</button>`).join("") +
+    `</div><b>\u0644\u0648\u0646 \u0627\u0644\u062a\u0637\u0628\u064a\u0642</b><div class="sw">` +
+    PAL.map(palette => `<button type="button" aria-label="${palette[0]}" title="${palette[0]}" class="${!cfg.theme && cfg.pal === palette[2] ? "on" : ""}" style="background:${palette[1]}" onclick="set('pal','${palette[2]}')"></button>`).join("") +
     `</div><b>\u062d\u062c\u0645 \u0627\u0644\u062e\u0637</b><input class="font-size-range" type="range" min="85" max="130" value="${cfg.fs}" aria-label="\u062d\u062c\u0645 \u0627\u0644\u062e\u0637" oninput="setFontSize(this.value)">
     <button class="btn alt" onclick="if(confirm('\u0645\u0633\u062d \u062a\u0642\u062f\u0645 \u0627\u0644\u062f\u0631\u0648\u0633\u061f')){done={};store('rl_done',done);home()}">\u0645\u0633\u062d \u062a\u0642\u062f\u0645 \u0627\u0644\u062f\u0631\u0648\u0633</button>`;
 }
 function setTheme(name) {
-  if (!THEMES.some(theme => theme.name === name)) return;
+  const theme = THEMES.find(item => item.name === name);
+  if (!theme) return;
   cfg.theme = name;
+  cfg.mode = theme.mode;
+  cfg.pal = "";
   apply();
+  extra();
 }
 function setFontSize(value) {
   cfg.fs = Math.min(130, Math.max(85, Number(value)));
   document.documentElement.style.fontSize = cfg.fs + "%";
   store("rl_cfg", cfg);
 }
+function set(k,v,keep){cfg[k]=v;if(k==="mode"||k==="pal")cfg.theme="";if(keep){document.documentElement.style.fontSize=v+"%";store("rl_cfg",cfg)}else{apply();extra()}}
 apply();renderSubj();home();tab("home");
 
 // ===== Lesson pages, 3D models and games =====
@@ -697,6 +716,11 @@ function tab(t){["home","subj","ai","game","set","les","tools"].forEach(x=>$("v-
 function show(id){["gHub","start","game","report","g2"].forEach(x=>$(x).hidden=x!==id);$("gback").hidden=id==="gHub";window.scrollTo(0,0)}
 
 let tfIv;
+function bg3d(){const b=$("bg3d");b.innerHTML="";if(cfg.t3d===false)return;
+  for(let i=0;i<9;i++){const z=26+Math.random()*44,d=10+Math.random()*10;
+    b.insertAdjacentHTML("beforeend",`<div class="fl" style="left:${Math.random()*90}%;top:${Math.random()*90}%;animation-duration:${d}s">`+(i%3===2?`<span class="pearl" style="width:${z*.7}px;height:${z*.7}px"></span>`:cube(z,["","","","","",""],`animation-duration:${d+6}s`))+`</div>`)}}
+function extra(){$("setBox").insertAdjacentHTML("beforeend",`<b>مجسمات الخلفية ثلاثية الأبعاد</b><div class="sw"><button class="a${cfg.t3d===false?"":" p"}" style="width:auto;height:auto;border-radius:12px" onclick="set('t3d',${cfg.t3d===false})">${cfg.t3d===false?"تشغيل":"إيقاف"}</button></div>`);bg3d()}
+extra();
 function startMatch(){
   const all=[];SUBJ.forEach(s=>LES[s[0]].forEach(l=>l[2].forEach(t=>all.push(t))));
   const ps=shuffle(all).slice(0,5);let sel=null,left=5,tries=0,t0=Date.now();const box=$("g2c");show("g2");
