@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رفيق معاذ الدراسي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="bg3d" aria-hidden="true"></div><div class="wrap">
+<p class="credit">من صنع <b>معاذ السيد محمد ثابت</b> و<b>محمد عبدالعظيم</b> — فريق التمكين الرقمي</p>
+<div id="v-home" class="view">
+ <div class="hero"><span class="pearl"></span><h1>رفيق معاذ الدراسي</h1><p>شرح ومصطلحات وفيديوهات وأسئلة ومساعد ذكي لمنهج أولى ثانوي.</p></div>
+ <div class="card"><b>تقدمك في الدروس</b><div class="bar progress-home"><i id="hp" class="progress-zero"></i></div><p class="note" id="ht"></p></div>
+ <div class="grid"><button class="sc" data-go="subj"><span>📚</span>المواد والدروس</button><button class="sc" data-go="tools"><span>🧰</span>أدواتي</button><button class="sc" data-go="ai"><span>🤖</span>اسأل المساعد</button><button class="sc" data-go="game"><span>🦪</span>لعبة اللؤلؤ</button><button class="sc" data-go="set"><span>🎨</span>تخصيص الشكل</button></div>
+</div>
+<div id="v-subj" class="view" hidden><div id="subjList"></div></div>
+<div id="v-ai" class="view" hidden>
+ <h2>🤖 moaaz — مساعدك الدراسي</h2><p class="note ai-note">اسأل عن أي معلومة أو عن مكان درس، وأدلك عليه.</p>
+ <div id="chat"></div>
+ <div class="in"><input id="qi" placeholder="اكتب سؤالك هنا" aria-label="سؤالك"><button class="btn" id="send">إرسال</button></div>
+</div>
+<div id="v-game" class="view" hidden>
+<button class="a" id="gback" hidden>‹ الألعاب</button>
+<section id="gHub"><h2>🎮 الألعاب</h2><div class="grid"><button class="sc" data-game-action="show-start"><span>🦪</span>رحلة اللؤلؤ</button><button class="sc" data-game-action="match"><span>🧩</span>لعبة المطابقة</button><button class="sc" data-game-action="tf"><span>⚡</span>صح أم خطأ</button><button class="sc" data-game-action="math"><span>🔢</span>الرياضيات السريعة</button><button class="sc" data-game-action="who"><span>🎯</span>من أي مادة؟</button><button class="sc" data-game-action="scr"><span>🔤</span>رتّب الحروف</button><button class="sc" data-game-action="dive"><span>🤿</span>غوّاص الإجابات</button><button class="sc" data-game-action="snake"><span>🐍</span>ثعبان المصطلحات</button><button class="sc" data-game-action="atom"><span>⚛️</span>مختبر الذرات</button><button class="sc" data-game-action="escape"><span>🕵️</span>المحقق العلمي</button><button class="sc" data-game-action="mil"><span>💎</span>من سيربح اللآلئ؟</button><button class="sc" data-game-action="treasure"><span>🗺️</span>خريطة الكنز</button><button class="sc" data-game-action="planets"><span>🪐</span>سباق الكواكب</button></div></section>
+<section id="g2" hidden><div id="g2c"></div></section>
+<section id="start" hidden>
+  <div class="hero">
+    <span class="pearl"></span>
+    <h1>غوّاص معاذ: رحلة اللؤلؤ المعرفية</h1>
+    <p>اغوص في 9 مواد من منهج أولى ثانوي، وكل إجابة صحيحة تجمع لك لؤلؤة.</p>
+    <div class="list" id="chips"></div>
+  </div>
+  <div class="card">
+    <b>طريقة اللعب</b>
+    <p class="game-tip">عندك 3 قلوب. الأسئلة تصعب كلما أجبت صح، وتسهل لو أخطأت. في الآخر يظهر لك تقرير يوضح أقوى مادة عندك وأضعف مادة.</p>
+  </div>
+  <button class="btn" id="go">ابدأ الغوص</button>
+  <p class="note" id="best"></p>
+</section>
+
+<section id="game" hidden>
+  <div class="top"><span id="hearts" class="hearts"></span><span id="score"></span></div>
+  <div class="bar"><i id="prog" class="progress-zero"></i></div>
+  <div class="card">
+    <div class="tag"><span id="subj"></span><span id="lvl"></span></div>
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <button class="btn" id="next" hidden>التالي</button>
+  </div>
+</section>
+
+<section id="report" hidden>
+  <div class="hero">
+    <span class="pearl"></span>
+    <div class="big" id="rs"></div>
+    <p id="rm"></p>
+  </div>
+  <div class="card"><b>نتيجتك في كل مادة</b><div id="rows"></div>
+    <div class="adv" id="adv"></div>
+  </div>
+  <button class="btn" id="again">العب مرة أخرى</button>
+</section>
+</div>
+<div id="v-les" class="view" hidden><div id="lesBox"></div></div>
+<div id="v-tools" class="view" hidden><div id="tbox"></div></div>
+<div id="v-set" class="view" hidden><h2>تخصيص الشكل</h2><div id="setBox"></div></div>
+</div>
+<nav><button data-t="home"><b>🏠</b>الرئيسية</button><button data-t="subj"><b>📚</b>المواد</button><button data-t="ai"><b>🤖</b>المساعد</button><button data-t="game"><b>🦪</b>اللعبة</button><button data-t="tools"><b>🧰</b>أدواتي</button><button data-t="set"><b>⚙️</b>الإعدادات</button></nav>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
