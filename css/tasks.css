@@ -3,9 +3,10 @@
 .ts-stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;font-size:.8rem;color:var(--sub)}
 .ts-stats b{display:block;font-size:1.3rem;color:var(--ink)}
 .ts-form label{display:block;font-size:.82rem;color:var(--sub)}
-.ts-form input,.ts-form select{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.ts-form input,.ts-form select{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:color-mix(in srgb,var(--tide) 10%,var(--card));color:var(--ink);margin-top:4px}
 .ts-form input:focus-visible,.ts-form select:focus-visible{outline:3px solid var(--tide);outline-offset:1px}
 .ts-form .btn{margin-top:14px}
+#tsP .ts-chip:not(.on){background:color-mix(in srgb,var(--tide) 10%,var(--card))}
 .ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .ts-grid label[hidden]{display:none}
 .ts-row,.ts-fl,.ts-ft{display:flex;flex-wrap:wrap;gap:6px}
