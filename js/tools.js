@@ -5,9 +5,9 @@ const $$=id=>document.getElementById(id),box=()=>$$("tbox");
 const E=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const sh=a=>{a=a.slice();for(let i=a.length;i>1;i--){const j=Math.random()*i|0;[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
 const G=(k,d)=>{const v=store(k);return v==null?d:v};
-const day=()=>Math.floor(Date.now()/864e5),SD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const day=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)},SD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const pts=()=>G("rl_pts",0),tot=()=>G("rl_tot",0),lv=()=>1+Math.floor(tot()/50),AV=()=>G("rl_av","🦪");
-const add=n=>{store("rl_pts",pts()+n);store("rl_tot",tot()+n)};
+const add=n=>{store("rl_pts",pts()+n);store("rl_tot",tot()+n)};TK.addPts=add;
 const doneN=()=>Object.keys(done).filter(k=>done[k]).length;
 let st=G("rl_st",{n:0,l:0});if(st.l!==day()){st.n=st.l===day()-1?st.n+1:1;st.l=day();store("rl_st",st)}
 const BK='<button class="a" onclick="TK.menu()">‹ أدواتي</button>';
@@ -16,7 +16,7 @@ const mq=x=>({t:x.q[0],c:x.q[1],o:sh(x.q.slice(1,5)),k:x.k,i:x.i});
 const subOpts=a=>(a?'<option value="-1">كل المواد</option>':'')+SUBJ.map((s,k)=>`<option value="${k}">${s[1]}</option>`).join("");
 let ex=null,exIv=null,cur=null,fIv=null,fs={m:"w",end:0,left:1500,run:0};
 
-TK.menu=()=>{clearInterval(exIv);ex=null;box().innerHTML=`<h2>🧰 أدواتي</h2><div class="card"><span style="font-size:1.8rem">${AV()}</span> <b>🦪 ${pts()} لؤلؤة</b> · 🔥 ${st.n} يوم · مستوى ${lv()}</div><div class="grid">`+[["📝","وضع الامتحان","exam"],["🔁","المراجعة الذكية","rev"],["📅","خطتي الدراسية","plan"],["⏱️","وضع التركيز","foc"],["🃏","البطاقات","fc"],["🗒️","دفتر الملاحظات","nt"],["📊","مستواي وإنجازاتي","st"],["🏪","متجر اللآلئ","shop"],["⏳","عداد الاختبارات","cd"],["🔊","اقرأ لي الدرس","tts"]].map(x=>`<button class="sc" onclick="TK.${x[2]}()"><span>${x[0]}</span>${x[1]}</button>`).join("")+`</div>`};
+TK.menu=()=>{clearInterval(exIv);ex=null;box().innerHTML=`<h2>🧰 أدواتي</h2><div class="card"><span style="font-size:1.8rem">${AV()}</span> <b>🦪 ${pts()} لؤلؤة</b> · 🔥 ${st.n} يوم · مستوى ${lv()}</div><div class="grid">`+[["📝","وضع الامتحان","exam"],["🔁","المراجعة الذكية","rev"],["✅","مهامي","tasks"],["⏱️","وضع التركيز","foc"],["🃏","البطاقات","fc"],["🗒️","دفتر الملاحظات","nt"],["📊","مستواي وإنجازاتي","st"],["🏪","متجر اللآلئ","shop"],["⏳","عداد الاختبارات","cd"],["🔊","اقرأ لي الدرس","tts"]].map(x=>`<button class="sc" onclick="TK.${x[2]}()"><span>${x[0]}</span>${x[1]}</button>`).join("")+`</div>`};
 
 // --- وضع الامتحان
 TK.exam=()=>{box().innerHTML=BK+`<h2>📝 وضع الامتحان</h2><p class="note">10 أسئلة في 10 دقائق، والإجابات ما تظهرش إلا بعد التسليم.</p><select id="xs">${subOpts(1)}</select><button class="btn" onclick="TK.exs()">ابدأ الامتحان</button>`};
@@ -37,14 +37,7 @@ TK.rev=()=>{const r=G("rl_rev",[]);if(!r.length){box().innerHTML=BK+`<div class=
   if(ok){const l=G("rl_rev",[]);l.splice(l.indexOf(key),1);store("rl_rev",l);add(2)}else b.style.borderColor="var(--bad)";
   const n=document.createElement("button");n.className="btn";n.textContent=ok?"✅ صح! التالي":"❌ غلط. التالي";n.onclick=TK.rev;$$("ro").after(n)};$$("ro").appendChild(b)})};
 
-// --- خطتي الدراسية
-TK.plan=()=>{const p=G("rl_pl",null);p&&p.length?TK.plv():TK.pln()};
-TK.pln=()=>{box().innerHTML=BK+`<h2>📅 خطتي الدراسية</h2><p class="note">اختار المواد والأيام وأنا أوزّع عليك الدروس (جلسات 25 دقيقة).</p><b>المواد</b>`+SUBJ.map((s,k)=>`<label class="o"><input type="checkbox" name="ps" value="${k}" checked> ${s[1]}</label>`).join("")+`<b>الأيام</b>`+SD.map((d,i)=>`<label class="o"><input type="checkbox" name="pd" value="${i}" ${i<5?"checked":""}> ${d}</label>`).join("")+`<b>عدد الجلسات في اليوم</b><select id="pn"><option>2</option><option selected>3</option><option>4</option></select><button class="btn" onclick="TK.plg()">اعمل الخطة</button>`};
-TK.plg=()=>{const ks=[...document.querySelectorAll("[name=ps]:checked")].map(x=>+x.value),ds=[...document.querySelectorAll("[name=pd]:checked")].map(x=>+x.value),n=+$$("pn").value;if(!ks.length||!ds.length)return;
- const by=ks.map(k=>{const a=[];LES[SUBJ[k][0]].forEach((l,i)=>{if(!done[k+"-"+i])a.push([k,i])});return a}),mix=[];while(by.some(a=>a.length))by.forEach(a=>{if(a.length)mix.push(a.shift())});
- let c=0;store("rl_pl",ds.map(d=>({d,s:Array.from({length:n},()=>mix.length?mix[c++%mix.length]:null).filter(Boolean).map(x=>({k:x[0],i:x[1],ok:0}))})));TK.plv()};
-TK.plv=()=>{const p=G("rl_pl",[]);box().innerHTML=BK+`<h2>📅 خطتي الأسبوعية</h2>`+p.map((x,a)=>`<div class="card"><b>${SD[x.d]}</b>`+(x.s.length?x.s.map((s,b)=>`<label class="pl"><input type="checkbox" ${s.ok?"checked":""} onchange="TK.plk(${a},${b})"> ${SUBJ[s.k][1]}: ${LES[SUBJ[s.k][0]][s.i][0]} (25 د)</label>`).join(""):'<p class="note">كل الدروس خلصت 🎉</p>')+`</div>`).join("")+`<button class="a" onclick="store('rl_pl',null);TK.pln()">خطة جديدة</button>`};
-TK.plk=(a,b)=>{const p=G("rl_pl",[]),s=p[a].s[b];s.ok=s.ok?0:1;if(s.ok)add(3);store("rl_pl",p)};
+// --- خطتي الدراسية: حلّت مكانها «مهامي» (js/tasks.js)
 
 // --- وضع التركيز 25/5
 const fT=()=>fs.run?Math.max(0,Math.round((fs.end-Date.now())/1000)):fs.left;
@@ -250,10 +243,12 @@ TK.bo=()=>{const e=Math.floor(tot()/40),o=G("rl_bx",0);if(e-o<=0)return;store("r
 // --- تقويم الدراسة (بيسجل اليوم لما تحصل نشاط: لآلئ أو دروس)
 const trk=()=>{try{const sg=tot()+"|"+doneN();if(G("rl_sig","")!==sg){store("rl_sig",sg);const d=G("rl_days",[]);if(!d.includes(day())){d.push(day());store("rl_days",d.slice(-120))}}}catch(e){}};
 trk();setInterval(trk,8000);
-TK.cal=()=>{trk();const d=G("rl_days",[]),t=day(),st=t-34-new Date(t*864e5).getUTCDay();let h="",c=0,miss=0;
- for(let i=0;i<42;i++){const x=st+i,f=x>t,on=d.includes(x);if(!f&&x>=t-29){on?c++:miss++}
-  h+=`<div style="padding:8px 0;border-radius:8px;text-align:center;font-size:.85rem;background:${f?"transparent":on?"var(--ok)":"color-mix(in srgb,var(--bad) 22%,var(--card))"};color:${on?"#fff":"var(--ink)"};${x===t?"outline:2px solid var(--gold)":""}">${new Date(x*864e5).getUTCDate()}</div>`}
- box().innerHTML=BK+`<h2>📆 تقويم الدراسة</h2><p class="note">الأخضر: يوم ذاكرت فيه. الأحمر: يوم محتاج اهتمام.</p><div class="card"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:.75rem;color:var(--sub)">${["ح","ن","ث","ر","خ","ج","س"].map(x=>`<div>${x}</div>`).join("")}</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:6px">${h}</div></div><div class="card"><p>آخر 30 يوم: ذاكرت <b>${c}</b> يوم، وفاتك <b>${miss}</b>.</p></div>`};
+TK.cal=off=>{trk();off=+off||0;TK.calOff=off;const TSo=window.TS,d=G("rl_days",[]),t=day(),st=t-21-new Date(t*864e5).getUTCDay()+off*28,c=d.filter(x=>x>=t-29&&x<=t).length,miss=30-c,mn=x=>new Date(x*864e5).toLocaleDateString("ar-EG",{month:"long",year:"numeric",timeZone:"UTC"});let h="";
+ for(let i=0;i<42;i++){const x=st+i,f=x>t,on=d.includes(x),k=TSo?TSo.mark(x):null;
+  h+=`<button type="button" class="cal-d${x===t?" today":""}" data-d="${x}" onclick="window.TS&&TS.day(${x})" style="background:${f?"transparent":on?"var(--ok)":"color-mix(in srgb,var(--bad) 22%,var(--card))"};color:${on?"#fff":"var(--ink)"}">${new Date(x*864e5).getUTCDate()}${k?`<i class="ts-dot${k.o?" od":k.dn===k.a?" dn":""}">${k.a}</i>`:""}</button>`}
+ const m1=mn(st),m2=mn(st+41);
+ box().innerHTML=BK+`<h2>📆 تقويم الدراسة والمهام</h2><p class="note">الأخضر: يوم ذاكرت فيه. الأحمر: يوم محتاج اهتمام. الرقم على اليوم هو عدد مهامه، واضغط على اليوم لعرضها.</p><div class="card"><div class="ts-calnav"><button class="a" onclick="TK.cal(${off-1})">السابق</button><b>${m1===m2?m1:m1+" – "+m2}</b><button class="a" onclick="TK.cal(${off+1})">التالي</button></div><div class="cal-h">${["ح","ن","ث","ر","خ","ج","س"].map(x=>`<div>${x}</div>`).join("")}</div><div class="cal-g">${h}</div>${off?`<button class="a" onclick="TK.cal(0)">العودة لليوم</button>`:""}</div><div class="card" id="tsDay">${TSo?TSo.panel(off===0?t:null):""}</div>${TSo?TSo.up():""}<div class="card"><p>آخر 30 يوم: ذاكرت <b>${c}</b> يوم، وفاتك <b>${miss}</b>.</p></div>`;
+ if(TSo&&off===0)TSo.day(t)};
 
 // --- مقارنة مستواك بنفسك
 TK.cmp=()=>{const n=new Date(),ym=n.getFullYear()*12+n.getMonth(),mo=ms=>{const x=new Date(ms);return x.getFullYear()*12+x.getMonth()},
@@ -322,7 +317,7 @@ nav.innerHTML=[["home","🏠","الرئيسية"],["subj","📚","التعلم"]
 const _tab=tab,MAP={les:"subj",ai:"subj",tools:"me",set:"me"};
 const hubs=()=>{
  $$("v-exams").innerHTML=`<h2>📝 الاختبارات</h2><p class="note" style="text-align:start">امتحانات وتدريبات ومراجعة أخطائك.</p><div class="grid">`+[["📝","وضع الامتحان","exam"],["🔁","المراجعة الذكية","rev"],["🧪","اختبار من الدرس","lq"],["🏅","تحدي اليوم","dc"],["🔎","نقطة ضعفك","wk"],["👹","زعيم الأخطاء","bs"],["🧠","تحدي الذاكرة","mc"],["👨‍🏫","وضع المعلم","tc"],["⏳","عداد الاختبارات","cd"]].map(x=>tile(...x)).join("")+`</div><div class="ux-sec">اختبر نفسك في مادة</div><div class="ux-chips">`+SUBJ.map((s,k)=>`<button onclick="UX.q(${k})">${EM[s[0]]} ${esc(s[1])}</button>`).join("")+`</div>`;
- $$("v-me").innerHTML=`<h2>👤 حسابي</h2><div class="card"><div class="ux-row"><div class="grow"><b>${esc(S("rl_name","يا بطل"))}</b><div class="note" style="text-align:start;margin:2px 0 0">أنهيت ${Object.keys(done).filter(k=>done[k]).length} درس · سلسلة ${(S("rl_st",{})||{}).n||0} يوم</div></div></div></div><div class="ux-sec">الإحصائيات والإنجازات</div><div class="grid">`+[["📊","مستواي وإنجازاتي","st"],["🎓","شهاداتي","ct"],["📆","تقويم الدراسة","cal"],["📈","مقارنة بنفسك","cmp"]].map(x=>tile(...x)).join("")+`</div><div class="ux-sec">تنظيم الدراسة</div><div class="grid">`+[["📅","خطتي الدراسية","plan"],["⏱️","وضع التركيز","foc"],["🔔","تذكير المذاكرة","rm"],["🗒️","دفتر الملاحظات","nt"]].map(x=>tile(...x)).join("")+`</div><div class="ux-sec">المزيد</div>`+row("🎨","الإعدادات وتخصيص الشكل","الوضع الفاتح والداكن والألوان","UX.t('set')")+row("🧰","كل الأدوات","القائمة الكاملة","UX.go('menu')")+`<p class="credit">من صنع <b>معاذ السيد محمد ثابت</b> و<b>محمد عبدالعظيم</b> — فريق التمكين الرقمي</p>`;
+ $$("v-me").innerHTML=`<h2>👤 حسابي</h2><div class="card"><div class="ux-row"><div class="grow"><b>${esc(S("rl_name","يا بطل"))}</b><div class="note" style="text-align:start;margin:2px 0 0">أنهيت ${Object.keys(done).filter(k=>done[k]).length} درس · سلسلة ${(S("rl_st",{})||{}).n||0} يوم</div></div></div></div><div class="ux-sec">الإحصائيات والإنجازات</div><div class="grid">`+[["📊","مستواي وإنجازاتي","st"],["🎓","شهاداتي","ct"],["📆","تقويم الدراسة","cal"],["📈","مقارنة بنفسك","cmp"]].map(x=>tile(...x)).join("")+`</div><div class="ux-sec">تنظيم الدراسة</div><div class="grid">`+[["✅","مهامي","tasks"],["⏱️","وضع التركيز","foc"],["🔔","تذكير المذاكرة","rm"],["🗒️","دفتر الملاحظات","nt"]].map(x=>tile(...x)).join("")+`</div><div class="ux-sec">المزيد</div>`+row("🎨","الإعدادات وتخصيص الشكل","الوضع الفاتح والداكن والألوان","UX.t('set')")+row("🧰","كل الأدوات","القائمة الكاملة","UX.go('menu')")+`<p class="credit">من صنع <b>معاذ السيد محمد ثابت</b> و<b>محمد عبدالعظيم</b> — فريق التمكين الرقمي</p>`;
 };
 tab=function(t){
  const m=MAP[t]||t;["exams","me"].forEach(x=>$$("v-"+x).hidden=true);
@@ -368,7 +363,7 @@ const $$=id=>document.getElementById(id),S=(k,d)=>{try{const v=store(k);return v
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const page=h=>{tab("tools");$$("tbox").innerHTML=`<button class="a" onclick="UX.t('me')">‹ حسابي</button>`+h};
 UX.report=()=>{
- const now=Date.now(),d=Math.floor(now/864e5),days=S("rl_days",[]).filter(x=>x>d-7).length,
+ const now=Date.now(),d=(n=>Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5))(new Date()),days=S("rl_days",[]).filter(x=>x>d-7).length,
  ex=S("rl_ex",[]).filter(e=>e.d>now-6048e5),avg=ex.length?Math.round(ex.reduce((a,e)=>a+e.p,0)/ex.length):null,
  ss=S("rl_ss",{}),acc=SUBJ.map((s,k)=>({n:s[1],a:ss[k]})).filter(x=>x.a&&x.a[1]>=3).map(x=>({n:x.n,p:Math.round(x.a[0]/x.a[1]*100)})).sort((a,b)=>b.p-a.p);
  const empty=!days&&!ex.length&&!acc.length;

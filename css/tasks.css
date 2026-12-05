@@ -1,0 +1,48 @@
+/* مهامي — وحدة المهام داخل رفيق. كل الألوان من متغيرات الواجهة، فتتبع أي ثيم تختاره. */
+.ts-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ts-stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;font-size:.8rem;color:var(--sub)}
+.ts-stats b{display:block;font-size:1.3rem;color:var(--ink)}
+.ts-form label{display:block;font-size:.82rem;color:var(--sub)}
+.ts-form input,.ts-form select{width:100%;font:inherit;font-size:1rem;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.ts-form input:focus-visible,.ts-form select:focus-visible{outline:3px solid var(--tide);outline-offset:1px}
+.ts-form .btn{margin-top:14px}
+.ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ts-grid label[hidden]{display:none}
+.ts-row,.ts-fl,.ts-ft{display:flex;flex-wrap:wrap;gap:6px}
+.ts-row{margin-top:10px}.ts-fl{margin-top:12px}.ts-ft{margin-top:12px}
+.ts-fl:empty{display:none}
+.ts-chip{border:2px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.ts-chip small{opacity:.7}
+.ts-chip.on{border-color:var(--tide);background:color-mix(in srgb,var(--tide) 18%,var(--card));font-weight:700}
+.ts-chip:focus-visible,.ts-ck:focus-visible,.ts-x:focus-visible,.cal-d:focus-visible{outline:3px solid var(--tide);outline-offset:2px}
+.ts-dotc{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sc);margin-inline-end:4px}
+.ts-it{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--pc,var(--line));border-radius:16px;padding:12px;margin-top:8px}
+.ts-it[data-p="h"]{--pc:var(--bad)}.ts-it[data-p="m"]{--pc:var(--gold)}.ts-it[data-p="l"]{--pc:var(--ok)}
+.ts-it.dn{opacity:.6}.ts-it.dn .ts-tx{text-decoration:line-through}
+.ts-ck{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:none;color:#fff;font-size:1rem;line-height:1;cursor:pointer}
+.ts-ck.on{background:var(--ok);border-color:var(--ok)}
+.ts-bd{flex:1;min-width:0}
+.ts-tx{font-weight:600;word-break:break-word}
+.ts-mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:.75rem}
+.ts-pb,.ts-sub{padding:1px 8px;border-radius:999px;color:var(--ink)}
+.ts-pb{background:color-mix(in srgb,var(--pc) 18%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 45%,transparent)}
+.ts-sub{background:color-mix(in srgb,var(--sc) 16%,var(--card));border:1px solid color-mix(in srgb,var(--sc) 45%,transparent)}
+.ts-du{padding:1px 8px;border-radius:8px;color:var(--sub)}
+.ts-du.od{color:var(--bad);font-weight:700}
+.ts-du.td{color:var(--ink);background:color-mix(in srgb,var(--gold) 28%,var(--card));font-weight:700}
+.ts-x{flex:none;width:32px;height:32px;border:0;background:none;color:var(--sub);font-size:1rem;border-radius:50%;cursor:pointer}
+.ts-x:hover{color:var(--bad)}
+.ts-ac .a{margin:6px 0 0;font-size:.8rem;padding:3px 10px}
+.ts-empty{text-align:center;color:var(--sub)}.ts-empty b{display:block;font-size:1.8rem}
+.ts-sum{display:flex;gap:10px;margin:0 0 4px;font-size:.85rem;font-weight:700}
+.ts-sum .od{color:var(--bad)}
+/* تقويم الدراسة (يستعمله TK.cal) */
+.ts-calnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.ts-calnav .a{margin:0}
+.cal-h,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal-h{font-size:.75rem;color:var(--sub)}.cal-g{margin-top:6px}
+.cal-d{position:relative;border:0;border-radius:8px;padding:8px 0;font:inherit;font-size:.85rem;cursor:pointer;width:100%}
+.cal-d.today{outline:2px solid var(--gold)}
+.cal-d.sel{box-shadow:inset 0 0 0 3px var(--tide)}
+.ts-dot{position:absolute;bottom:1px;inset-inline-end:1px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--card);color:var(--tide);border:1.5px solid currentColor;font-size:.62rem;font-weight:700;line-height:12px;font-style:normal}
+.ts-dot.od{color:var(--bad)}.ts-dot.dn{color:var(--ok)}
